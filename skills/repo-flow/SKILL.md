@@ -8,13 +8,14 @@ description: >
 
 # RepoFlow
 
-Keep Git history focused, changes safe, and integration predictable. Follow explicit project Git policies; do not assume a particular trunk name or merge method.
+Keep Git history focused, changes safe, and integration predictable. The authorization model and branch flow below are the default policy; explicit project Git instructions override them. Take the integration branch name from the project (commonly `dev`); below it is written `<trunk>`.
 
 ## Authorization and Safety
 
 - Before changes, check state with one combined command such as `git status -sb && git log --oneline -5`. Check remotes only before a push or PR. Read project Git instructions only if they are not already in context.
 - Read-only commands (`status`, `diff`, `log`, `show`, `branch`, `fetch`) need no authorization.
-- Never commit, push, rebase, reset, merge, delete branches, or otherwise rewrite history/change remote state without the user's explicit authorization for the relevant action. Permission to use this skill is not permission to perform these operations.
+- When the user directs you to start a piece of work, that authorizes, on that work's own feature branch: committing, pushing, opening a PR, and waiting for its checks. It also authorizes rebasing that feature branch, while you created it and it is unmerged, onto `origin/<trunk>` and pushing it with `git push --force-with-lease`. When done, report the PR and the check results.
+- Still require the user's explicit consent for: merging any PR (documentation-only PRs included); rebasing, resetting, or force-pushing `<trunk>`; deleting branches; and any other operation that changes `<trunk>` or rewrites its history. Permission to use this skill is not permission to perform these operations.
 - A request to commit (e.g. "commit", "提交") authorizes the commit. A request to draft or plan one (e.g. "準備", "整理", "草擬") means listing the files and proposed message only.
 - Preserve unrelated changes and untracked files. Do not stage, restore, overwrite, or clean another task's work.
 - Use PRs and required reviews/checks when the repository requires them; never bypass branch protection to complete a task.
@@ -35,19 +36,20 @@ Keep Git history focused, changes safe, and integration predictable. Follow expl
 - Use only the types above and any the project defines; do not invent new types.
 - Do not amend or rewrite existing commits unless specifically authorized.
 
-## Branch and PR Workflow
+## Branch Flow
 
-1. Identify the project's integration branch (such as `dev`) and branch/PR conventions; do not invent a branching policy.
-2. Create a task branch from the designated integration branch when authorized and appropriate.
-3. Keep changes scoped, verify them, and prepare a PR according to repository rules.
-4. Before merging each branch, verify it against the **latest** integration branch, rerun relevant checks, and confirm required PR reviews/CI.
-5. When integrating multiple branches in a specified order, **rebase each remaining branch onto the latest integration branch after the preceding branch has merged**. Read `references/sequential-rebase.md` for that workflow.
-6. After an authorized merge, perform only approved branch cleanup and synchronization. Do not assume all non-trunk branches are disposable; if the project expects only the trunk and current branch to remain but others exist, list them and ask before deleting.
+1. Start each batch of work on a feature branch created from the latest `origin/<trunk>`. Make the changes there and merge back through a PR.
+2. Do not stack branches: never branch off a feature branch whose PR has not merged. Commit review fixes and follow-up changes on the original branch. If a separate branch is unavoidable after the original PR was opened, wait until that PR merges, then branch from `origin/<trunk>`. Branches already stacked are rebased onto `origin/<trunk>` right after the preceding PR merges; read `references/sequential-rebase.md` for the ordered workflow.
+3. Keep feature branches linear: never merge `<trunk>` into a feature branch. Checks do not rerun after merging, so if `<trunk>` advanced after the PR's last check, rebase the branch onto the latest `origin/<trunk>`, update the PR with `git push --force-with-lease`, and wait for the checks to pass again.
+4. Before merging, confirm with `git log --graph --oneline origin/<trunk>..HEAD` that the branch has no merge commits, and that `git merge-base HEAD origin/<trunk>` equals `origin/<trunk>`.
+5. Merge PRs with GitHub's "Create a merge commit" (`gh pr merge --merge`) so each batch leaves one merge point on `<trunk>`; do not squash or rebase-merge.
+6. Before merging, confirm the PR's checks passed; do not rely on branch protection to block failed checks. If the repository has no CI, run the verification the project designates on the rebased branch and report its result instead.
+7. After merging, delete the feature branch locally and remotely, sync local `<trunk>` to `origin/<trunk>`, and run `git fetch --prune`. Finish by confirming with `git branch -a` that only `<trunk>` and the current branch remain; if other branches exist, list them and ask before deleting any.
 
 ## Rebase Precautions
 
-- Rebase rewrites commit IDs. Never rebase someone else's shared branch or force-update remote history without explicit approval and ownership/coordination.
-- A rebased remote branch may require `--force-with-lease`; never substitute plain `--force`, and do not push without authorization.
+- Rebase rewrites commit IDs. Never rebase someone else's shared branch or force-update remote history without explicit approval and ownership/coordination. The default authorization covers only your own unmerged feature branch.
+- A rebased remote branch may require `--force-with-lease`; never substitute plain `--force`.
 - Stop and report conflicts needing a design decision; never silently discard commits or choose a semantic resolution.
 - A successful rebase does not imply successful tests or permission to merge or force-push.
 

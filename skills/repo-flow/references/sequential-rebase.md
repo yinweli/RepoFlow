@@ -10,7 +10,7 @@ All branches began from `dev`, and the intended integration order is A, B, C.
 2. Prepare A against the current target (rebase A first if the target advanced and project policy requires it). Verify A, confirm the PR/CI requirements, then merge A through the project's approved merge method.
 3. Refresh the target after A is merged. **Rebase B onto the latest target containing A.** Resolve authorized conflicts, inspect the resulting diff/commit range, rerun tests and required CI, update B's PR if needed, then merge B.
 4. Refresh the target after B is merged. **Rebase C onto the latest target containing A and B.** Repeat conflict review, checks, PR update, and merge.
-5. Synchronize the local trunk and remove local/remote branches or stale tracking refs only when cleanup is specifically authorized.
+5. After each merge, clean up and synchronize as described in step 7 of the Branch Flow in `SKILL.md`.
 
 Illustrative local sequence (not permission to execute):
 

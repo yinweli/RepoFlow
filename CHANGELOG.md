@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 新增預設分支流程：從最新 `origin/<主幹>` 開功能分支、不疊分支、保持線性、合併前檢查無 merge commit、以 merge commit 合併、合併後清理並 `git fetch --prune`；沒有 CI 的儲存庫改用專案指定的驗證。
+- 新增預設授權：開始工作即可在自己的功能分支 commit、push、開 PR，並 rebase 後以 `--force-with-lease` 推送；合併、改寫主幹與刪除分支仍須同意。專案規範可覆寫上述預設。
+
 - `Tool` 類型涵蓋開發流程設定（CI、任務執行器、`CLAUDE.md` 等 AI 指示檔）；只使用已定義的類型，不自創。
 - 合併後清理分支時，若專案要求只剩主幹與目前分支但仍有其他分支，先列出並詢問使用者。
 - 定義各 Commit Type 的用途；重構、測試、相依套件升級歸類為 `Feature`。
