@@ -13,7 +13,8 @@
   - `Sheet`：表格文件，例如遊戲技能表、升級表
   - `Tool`：工具腳本、專案專屬的小工具，以及 CI、任務執行器、`CLAUDE.md` 等開發流程設定
 - `status`、`diff`、`log`、`fetch` 等唯讀指令可直接執行；說「commit／提交」才會真的 Commit，說「準備／整理」只列出檔案與訊息草稿。
-- 根據專案既有的分支策略執行 Branch、PR、合併與清理，不強制要求主幹一定叫 `dev`。
+- 預設分支流程：每批工作從最新的 `origin/<主幹>` 開功能分支、不疊分支、保持線性，經 PR 以 merge commit 合併，合併後清理分支並 `git fetch --prune`。主幹名稱依專案而定，不強制叫 `dev`；專案另有規範時以專案為準。
+- 預設授權：開始一項工作，即可在該工作的功能分支上 commit、push、開 PR，並把自己尚未合併的分支 rebase 到 `origin/<主幹>` 後以 `--force-with-lease` 推送；合併 PR、改寫主幹與刪除分支仍須使用者同意。
 - 多個功能分支依序合併時，**每合併一個分支，下一個分支先 Rebase 到最新主幹，再重新驗證與合併**。
 - 明確區分「載入 Skill」、「檢查 Git 狀態」與「授權修改歷史／遠端」。
 
@@ -33,7 +34,7 @@ dev <- C
 
 ### 特別注意
 
-Rebase 會重寫 Commit ID。若分支已經 Push，更新遠端可能需要 `git push --force-with-lease`；**RepoFlow 不會因為需要更新 PR 就自動強制推送**，必須另外取得授權並確認是可安全改寫的分支。也不會擅自合併、刪除分支或繞過 GitHub 的保護規則。
+Rebase 會重寫 Commit ID。若分支已經 Push，更新遠端需要 `git push --force-with-lease`；**預設授權只涵蓋自己建立、尚未合併的功能分支**，不會強制推送別人的分支或主幹，也絕不使用單純的 `--force`。RepoFlow 不會擅自合併、刪除分支或繞過 GitHub 的保護規則。
 
 ## Repository 結構
 
