@@ -1,0 +1,4 @@
+interface:
+  display_name: "RepoFlow"
+  short_description: "保護工作樹、單一目的 Commit，依最新主幹安全整合分支與 PR"
+  default_prompt: "使用 $repo-flow 檢查目前工作樹，依專案規範準備 Commit 與 PR。"

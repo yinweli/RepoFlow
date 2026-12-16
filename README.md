@@ -75,12 +75,14 @@ RepoFlow/
 └── skills/
     └── repo-flow/
         ├── SKILL.md
+        ├── agents/
+        │   └── openai.yaml
         └── references/
             ├── release-flow.md
             └── sequential-rebase.md
 ```
 
-一般 Git 任務只需讀取主要 `SKILL.md`；涉及多分支依序整合，或模型 B、C 的發布與穩定分支時，才讀取對應的參考文件，減少不必要的 Token 使用。
+一般 Git 任務只需讀取主要 `SKILL.md`；涉及多分支依序整合，或模型 B、C 的發布與穩定分支時，才讀取對應的參考文件，減少不必要的 Token 使用。`agents/openai.yaml` 提供 Codex 介面使用的顯示名稱、簡短說明與預設提示。
 
 ## 安裝
 
@@ -93,8 +95,6 @@ RepoFlow/
 
 安裝後應能找到 `~/.claude/skills/repo-flow/SKILL.md` 或 `~/.agents/skills/repo-flow/SKILL.md`。實際路徑依所使用工具的版本為準。
 
-建立 GitHub Repository `RepoFlow` 時，將壓縮檔內 `RepoFlow/` 的**內容**放到 Repository 根目錄。
-
 ## 使用範例
 
 - 「依 `Feature | 新增訂單查詢` 的格式準備 Commit，先列出將納入的檔案。」
@@ -104,14 +104,16 @@ RepoFlow/
 
 ## 與其他 Skill 的分工
 
-- **CodeCraft：** 負責程式實作及相關測試驗證。
+- **SpecKeeper：** 建立與維護設計規格，管理定案狀態、權威來源與待決事項。
+- **DocCraft：** 撰寫與改寫給人或 AI 代理讀的文件。
+- **CodeCraft：** 依確認的規格實作程式，並執行相關驗證。
+- **GameVerify：** 以情境試算與對照測試驗證遊戲規則與實作，回報反例與規則缺口。
 - **RepoFlow：** 負責 Git 工作樹、Commit、分支、PR 與合併程序。
-- **CodeReview：** 負責獨立程式碼審查。
 
-可獨立安裝 RepoFlow，不需要同時安裝其他 Skill。專案有更明確的規範時，以該規範為準。
+每個 Skill 都可以獨立安裝，不強制依賴其他 Skill。專案有更明確的規範時，以專案規範為準。
 
 ## 維護
 
-- 版本：`v0.1.0`，尚未在 Claude Code 與 Codex 中實際功能測試。
+- 版本紀錄見 [CHANGELOG.md](CHANGELOG.md)；尚未在 Claude Code 與 Codex 中實際功能測試。
 - 建議測試：單一 Commit、已修改工作樹、多分支 A→B→C Rebase、PR 檢查失敗、Rebase 衝突、遠端分支需 force-with-lease、未授權禁止 Git 高影響操作。
 - 未加入 `LICENSE`，公開授權方式由 Repository 擁有人決定。
