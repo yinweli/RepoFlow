@@ -1,6 +1,13 @@
 # Changelog
 
+版號格式為 `vYYYY.MM.N`：發布的年、月，加上當月第幾次發布。
+
 ## Unreleased
+
+- 新增 `agents/openai.yaml`，供 Codex 介面顯示名稱、簡短說明與預設提示。
+- `description` 加入排除條件：不負責撰寫要提交的程式、文件或規格。
+- 版號改為日期式 `vYYYY.MM.N`；原 `v0.1.0` 改記為 `v2026.11.1`。
+- README 的「與其他 Skill 的分工」改列五個 Skill，移除不存在的 CodeReview；刪除過時的壓縮檔說明。
 
 - 新增 `Refactor`（不改變外部行為的結構調整）與 `Test`（只改測試）兩種 Type；`Feature` 不再涵蓋重構與測試。混合變更以主要目的決定 Type，並列出 `Docs`、`Feat`、`Chore`、`Style`、`UI` 等常見錯誤寫法。
 - 分支命名為 `<Type 前綴>/<英文主題>`，前綴與 Commit Type 對應。
@@ -20,7 +27,7 @@
 - 減少每次使用的工具呼叫：合併狀態檢查、不重跑已完成的驗證、依任務大小調整回報。
 - 移除參考文件中與 `SKILL.md` 重複的規則。
 
-## v0.1.0 — 2026-11-13
+## v2026.11.1 — 2026-11-13
 
 - 建立通用 Git／Commit／PR Skill：`repo-flow`。
 - 整合 Git 安全授權、工作樹保護與 `Type | 說明` Commit 格式。

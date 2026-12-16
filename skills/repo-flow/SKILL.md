@@ -5,6 +5,7 @@ description: >
   Use when asked to commit, create or update branches, open or merge PRs,
   integrate multiple feature branches in sequence, cherry-pick fixes into a
   QA stabilization branch, or prepare a release.
+  Not for writing the code, documents, or specifications being committed.
 ---
 
 # RepoFlow
