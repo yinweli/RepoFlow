@@ -55,14 +55,14 @@ Rebase 會重寫 Commit ID。若分支已經 Push，更新遠端需要 `git push
 
 - **發布指標**（`main` 上線、`preview` 送審）只指向某個 commit，不開發、不接受 PR，由使用者移動。
 - **穩定分支** `qa/<YYYYMMDD>` 以切出日期命名，只接受修正：修正先經 PR 合併進 `dev`，再從穩定分支開 `pick/<主題>`，以 `git cherry-pick -x` 挑入後開 PR 合併。穩定分支不合併回 `dev`，上線並打 tag 後刪除。
-- **版號**採日期式 `vYYYY.MM.N`（當月第幾次），在第一次對外交付時產生並打 tag：模型 C 在送審時，模型 B 在發布時。沒有 tag 的建置以「commit 日期-commit 前 7 碼」標示。
+- **版號**採日期式 `vYYYY.MM.DD.N`（發布日當天第幾次，從 1 起算），在第一次對外交付時產生並打 tag：模型 C 在送審時，模型 B 在發布時。沒有 tag 的建置以「commit 日期-commit 前 7 碼」標示。
 - **預設 AI 不移動 `main`／`preview`、不建立或推送版號 tag、不觸發正式部署**，只列出指令請使用者執行；建立穩定分支、合併到穩定分支、刪除穩定分支須使用者同意。
 
 完整步驟與權限表見 [`release-flow.md`](skills/repo-flow/references/release-flow.md)。專案宣告範例：
 
 ```markdown
 ### 發布模型
-* 模型 B：主幹 `dev`，發布指標 `main`，版號 `vYYYY.MM.N`。
+* 模型 B：主幹 `dev`，發布指標 `main`，版號 `vYYYY.MM.DD.N`。
 * 發布由開發者執行 `task release`；AI 不得推送 `main` 或 tag。
 ```
 

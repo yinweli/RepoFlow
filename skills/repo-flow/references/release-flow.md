@@ -7,14 +7,14 @@ Use when a project declares release model B or C, or when a task touches a stabi
 - **Trunk** (`<trunk>`): where feature branches merge through PRs.
 - **Release pointer** (`main`, `preview`): a branch that only points at a commit. Nobody develops on it and it takes no PRs; it is moved to another commit, and deployments read it to know which version to run. `main` is the live version; `preview` is the build under store review (games).
 - **Stabilization branch** (`qa/<YYYYMMDD>`): a frozen branch cut on that date. It takes only fixes cherry-picked from `<trunk>`, so QA tests a version without new features arriving. If two are cut on the same day, add `-2`.
-- **Version tag**: an annotated tag `vYYYY.MM.N`, where N counts the releases in that month (e.g. `v2026.12.3`).
+- **Version tag**: an annotated tag `vYYYY.MM.DD.N`, where the date is the release date in the project's local time and N counts the releases on that day, starting at 1 (e.g. `v2026.12.16.3`).
 
 ## Versioning
 
 - Generate the version when the build is first delivered outside the team, and tag that commit: at store submission in model C, or at release in model B. Stabilization branches carry no version.
 - Builds without a tag (QA builds, rehearsals) are labeled `<commit date>-<7-char commit hash>`, e.g. `20261210-1a2b3c4`.
-- Compare versions with `sort -V`, so `v2026.12.10` follows `v2026.12.9`. Projects usually generate the next version in their release script.
-- App stores need a separately increasing integer build number; derive it from the version (e.g. `2026120301`) rather than using the version string.
+- Compare versions with `sort -V`, so `v2026.12.16.10` follows `v2026.12.16.9`. Projects usually generate the next version in their release script.
+- App stores need a separately increasing integer build number; derive it from the version (e.g. `v2026.12.16.1` → `2026121601`) rather than using the version string.
 
 ## Model B: Trunk + Release Pointer
 
@@ -22,8 +22,8 @@ Use when a project declares release model B or C, or when a task touches a stabi
 2. The user releases an accepted commit on `<trunk>`: create the version tag, then move `main` and push the tag in one push, so neither lands alone and a concurrent release is not overwritten:
 
    ```bash
-   git tag -a v2026.12.3 -m "v2026.12.3" <commit>
-   git push --atomic --force-with-lease=main:<old main> origin <commit>:refs/heads/main refs/tags/v2026.12.3
+   git tag -a v2026.12.16.3 -m "v2026.12.16.3" <commit>
+   git push --atomic --force-with-lease=main:<old main> origin <commit>:refs/heads/main refs/tags/v2026.12.16.3
    ```
 
    Projects usually wrap this in a release script that only the user runs.
@@ -64,6 +64,6 @@ Projects state the model in their Git instructions, for example:
 
 ```markdown
 ### 發布模型
-* 模型 B：主幹 `dev`，發布指標 `main`，版號 `vYYYY.MM.N`。
+* 模型 B：主幹 `dev`，發布指標 `main`，版號 `vYYYY.MM.DD.N`。
 * 發布由開發者執行 `task release`；AI 不得推送 `main` 或 tag。
 ```
