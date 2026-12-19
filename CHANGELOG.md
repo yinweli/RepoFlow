@@ -8,6 +8,7 @@
 - `description` 加入排除條件：不負責撰寫要提交的程式、文件或規格。
 - 版號改為日期式 `vYYYY.MM.DD.N`；原 `v0.1.0` 改記為 `v2026.11.13.1`。
 - README 的「與其他 Skill 的分工」改列五個 Skill，移除不存在的 CodeReview；刪除過時的壓縮檔說明。
+- README 的「與其他 Skill 的分工」加入 GameCraft。
 
 - 新增 `Refactor`（不改變外部行為的結構調整）與 `Test`（只改測試）兩種 Type；`Feature` 不再涵蓋重構與測試。混合變更以主要目的決定 Type，並列出 `Docs`、`Feat`、`Chore`、`Style`、`UI` 等常見錯誤寫法。
 - 分支命名為 `<Type 前綴>/<英文主題>`，前綴與 Commit Type 對應。
