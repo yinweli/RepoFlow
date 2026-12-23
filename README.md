@@ -116,5 +116,6 @@ RepoFlow/
 ## 維護
 
 - 版本紀錄見 [CHANGELOG.md](CHANGELOG.md)；尚未在 Claude Code 與 Codex 中實際功能測試。
+- 每個 PR 直接在 CHANGELOG 寫入新版號，不使用 Unreleased。
 - 建議測試：單一 Commit、已修改工作樹、多分支 A→B→C Rebase、PR 檢查失敗、Rebase 衝突、遠端分支需 force-with-lease、未授權禁止 Git 高影響操作。
 - 未加入 `LICENSE`，公開授權方式由 Repository 擁有人決定。
